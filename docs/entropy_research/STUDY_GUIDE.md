@@ -866,3 +866,99 @@ exactly where the paper failed: signals whose information changes over time.
 | Meucci ENB | Effective number of bets: entropy of risk across independent factors |
 | Twin portfolios | Matched portfolios that differ only in how concentrated they are by owner |
 | Promoter pledge | A promoter borrowing against their own shares; a stress signal |
+
+## Part 11 — Paper 3, stage 2: how many bets should you make? (28 Nov)
+
+*Files: `docs/entropy_portfolio/NOTE_2.md` (results), `PROPOSAL_2.md` (the pitch),
+`MEETING_BRIEF.md` (one page), `THEORY.md` §10–§14, `PREREGISTRATION_2.md`,
+`REFEREE_RESPONSE_2.md`.*
+
+### 11.1 The paper in 60 seconds
+
+**Question.** Every quant chooses twice: how many stocks inside a strategy, and how many
+strategies inside a fund. Does one rule, "act on what your evidence supports, keep the rest
+spread equally", get both right? Does publishing a strategy make you spread out by a
+predictable amount?
+
+**Answer (honest):**
+1. **US, after publication:**
+   - The data reward cutting a strategy's in-sample payoff estimate by about 75%. The
+     literature's 58% fits inside the interval.
+   - The best number of bets roughly doubled (4 → 8 of 10 deciles).
+   - But in the same calendar month, published strategies did not behave differently from
+     unpublished ones. So "publication caused it" is **not** shown; "after 2005 everything
+     faded" explains it as well.
+2. **US, value:**
+   - The rule beat equal weight by 2.7 bp a month (p 0.052).
+   - But 2.0 bp of that came from a low-risk tilt that uses no signal.
+   - After costs nothing beat equal weight.
+3. **Outside the US (the holdout):**
+   - Strategies did not decay after US publication.
+   - There the rule's other predictions held: stronger evidence meant fewer, bigger bets, factor
+     by factor, and the evidence-tilted fund of strategies beat equal weight (Sharpe 0.48 vs
+     0.38 a month).
+4. **What failed:**
+   - US per-predictor direction;
+   - the across-strategy amount (A2, after the referee found it was coded backwards);
+   - the size of the bet abroad, where the data wanted even more concentration.
+
+### 11.2 Ideas you must own
+
+- **The factor zoo.** About 200 published US stock-return predictors (Chen–Zimmermann 2022;
+  Jensen, Kelly & Pedersen 2023), many of them overlapping. Most replicate in-sample; most have
+  weakened since.
+- **Post-publication decay** (McLean & Pontiff 2016). Returns fall about 58% after publication
+  relative to the paper's sample. About 26 points of that is statistical luck; about 32 is
+  investors trading on it. Outside the US the decay largely does not happen (Jacobs & Müller
+  2020).
+- **Effective N.** exp(entropy of the weights). Equal weight over 10 deciles = 10; all in one
+  = 1. It is a "number of bets".
+- **The Gibbs dial.** wᵢ ∝ exp(β·zᵢ) is the most spread-out portfolio with a given signal
+  exposure. β = 0 is equal weight; large β is all-in on the top.
+- **Two levels, one formula.**
+  - Inside a strategy you must be fully invested, so the rule maximises mean minus
+    risk-aversion × variance.
+  - Across strategies you can lever, so it maximises the Sharpe ratio.
+  - Same estimated mean, same covariance.
+- **The implied haircut d\*.** Instead of asking "did N rise?", ask "which haircut on the
+  paper's payoff would have served you best afterwards?". If d\* = 0.58, the literature's
+  number is right for portfolio sizing.
+- **The no-signal trap.** With zero expected payoff the rule still tilts if the tilt lowers
+  risk. Any "beat 1/N" number must be split into the no-signal part and the signal part.
+- **Identification.** "After publication" overlaps "after 2005". The fix is to compare, in the
+  same month, strategies already published with those not yet published.
+
+### 11.3 Professor Q&A (practise these out loud)
+
+1. **"Isn't this just shrinkage toward 1/N?"** Near 1/N, yes: the entropy penalty is a ridge
+   penalty (THEORY §1). What is new is *how much*: the amount comes from the evidence and the
+   publication haircut, chosen before seeing the results, and it is tested at two levels.
+2. **"Why should I believe publication caused the shift?"** You shouldn't yet. In the same
+   calendar month, published and unpublished predictors look alike (t −1.0), and abroad there
+   is no shift at all. What survives is the size of the US haircut. The cause needs a staggered
+   design, which is part of the semester plan.
+3. **"Your rule beats 1/N by 2.7 bp. So what?"** Most of that is a low-risk tilt, and costs
+   erase it. The stronger evidence is abroad, where the signals kept their information: the
+   evidence part is significant (z 3–4), and the fund-level rule beats 1/N (p 0.002).
+4. **"Why deciles, not stocks?"** Free data. The stock-level script is written and tested, and
+   the CRSP pull is specified. That is the WRDS ask.
+5. **"What did the referee find?"** Three things:
+   - one test was coded backwards; fixed, and it now fails;
+   - the gain over 1/N was mostly a no-signal tilt;
+   - the publication claim was too strong.
+   All three are corrected in NOTE_2 and listed in REFEREE_RESPONSE_2.
+6. **"What is your one sentence?"** "Evidence tells you how many bets to make where the
+   evidence still carries information. In the US after 2005 it mostly didn't, and the right move
+   was back toward equal weight by about the literature's haircut."
+
+### 11.4 Numbers to know
+
+| Quantity | Value |
+|---|---|
+| Implied haircut d\*, US | 0.75 [0.40, 1.00] |
+| Best bets, US (in-sample → after publication) | 4 → 8 of 10 |
+| Predicted best bets, US (unhaircut → haircut) | 3 → 7 of 10 |
+| US gain over 1/N (signal part) | 2.7 bp (0.7 bp) |
+| US same-month contrast | −2.8 bp, t −1.03 |
+| World ex-US direction (Spearman) | −0.39, p 0.0001 |
+| World ex-US fund Sharpe, rule vs 1/N | 0.48 vs 0.38, p 0.002 |

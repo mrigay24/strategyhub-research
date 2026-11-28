@@ -2327,3 +2327,28 @@ Findings · Scorecard · L/S Portfolio · Factor Rotation · Live Signals · Ind
     too small.
   - Novelty narrowed: cites Brandt, Santa-Clara & Valkanov 2009.
   - Traceability 159/159.
+- **2026-11-28, paper 3 stage 2: "How many bets should you make?"** (`SESSION_PROMPT_2.md`;
+  KB §47).
+  - **Phases 0–3.** Novelty check (LITERATURE_2: no evidence-to-breadth rule and no
+    post-publication de-concentration test found). Free data: Chen–Zimmermann 2026.10, JKP,
+    French. WRDS CIZ pull spec. THEORY §10–§14 (one rule, two levels, publication shift, power
+    computed before the run). PREREGISTRATION_2 committed before any result.
+  - **Phase 4, US (169 predictors).**
+    - Post-publication implied haircut 0.75 [0.40, 1.00]: 0.58 inside, 0 outside.
+    - Pooled within-strategy amount right (W3).
+    - R-pub beats 1/N by 2.7 bp/month (p 0.052), but only 0.7 bp uses the signal.
+    - W1, W4, A1 and A2 fail.
+    - A same-month contrast does not attribute the shift to publication (t −1.03).
+  - **Holdout, ex-US (129 factors), run once.**
+    - No decay after US publication (d\* 0).
+    - The direction (Spearman −0.39), the within-strategy value (evidence part z 4.0) and the
+      across-strategy win (Sharpe 0.48 vs 0.38, p 0.002) all hold.
+    - The amount is too diversified.
+  - **Phases 5–6.**
+    - PROPOSAL_2 and MEETING_BRIEF (figures 3–4).
+    - `ep2_stocklevel.py`, CRSP-ready and tested on French portfolios and on synthetic CIZ
+      files.
+    - Referee report and response (A2 reversed → fails; cost claim and publication claim
+      corrected).
+    - Traceability 109/109.
+    - STUDY_GUIDE Part 11.

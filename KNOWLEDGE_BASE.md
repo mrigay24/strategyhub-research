@@ -5108,3 +5108,67 @@ STUDY_GUIDE Part 10.
   FRE are missing);
 - that the simulation's IC noise is too small;
 - that Brandt, Santa-Clara & Valkanov (2009) anticipate the "N unknowns become one" step.
+
+### §47 — Paper 3, stage 2: how many bets? One rule at two levels, publication as a shock (2026-11-28)
+
+**Question.** Does one evidence-matched rule ("act on what your evidence supports, keep the rest
+at maximum entropy") get the number of bets right at two levels? The levels are stocks (here,
+deciles) inside a strategy and strategies inside a fund. And does publication, as a dated shock,
+make investors de-concentrate by a predictable amount? Files: `docs/entropy_portfolio/`
+(`LITERATURE_2`, `THEORY` §10–§14, `PREREGISTRATION_2`, `NOTE_2`, `PROPOSAL_2`, `MEETING_BRIEF`,
+`REFEREE_REPORT_2`, `REFEREE_RESPONSE_2`, `WRDS_PULL_SPEC`) and `scripts/ep2_*.py`.
+
+**The rule.** Under E[r] = μ̄ + b·z we have E[w(β)′r] = μ̄ + b·m(β) exactly. So:
+- within a strategy, β\* = argmax c·b̂·m − (γ/2)w′Σ̂w;
+- across strategies (free leverage), the rule maximises (μ̄ + c·b̂·m)/√(w′Σ̂w).
+
+The full covariance replaces paper 3's idiosyncratic cost. Post hoc, that removes about 60% of
+paper 3's over-concentration gap. Publication enters as b × (1 − 0.58), from McLean–Pontiff.
+
+**Data.**
+- Chen–Zimmermann Data Release 2026.10 (Hugging Face, parquet, to Dec 2025): 169 predictors with
+  value-weighted deciles, decile 10 = long side.
+- JKP capped-VW factors and terciles (public bucket).
+- VW in-sample t is half the papers' t (median 2.0 vs 4.1).
+
+**US results.**
+
+| Pre-registered test | Result |
+|---|---|
+| H-P1, H-P2 (implied haircut) | d\* 0.75 [0.40, 1.00]: pass |
+| W3 (pooled amount) | pass |
+| W2 (value vs 1/N) | p 0.052; the evidence part is +0.7 bp, z 0.67 |
+| W1 (per-predictor direction) | fail |
+| W4 (per-predictor amount vs naive) | fail |
+| A1 (across-strategy value) | p 0.12: fail |
+| A2 (across-strategy amount) | fail as registered |
+
+Same-calendar-month contrast: −2.8 bp, t −1.03. Publication is therefore not identified against
+the post-2005 decline.
+
+**Holdout (ex-US, India).**
+- The best haircut is 0 everywhere: anomalies abroad did not decay after US publication
+  (Jacobs–Müller).
+- Where signals kept their information, the rule worked:
+  - W1 Spearman −0.39 (world ex-US);
+  - the within-strategy evidence part z 3–4;
+  - across strategies, Sharpe 0.48 vs 0.38 (p 0.002, world ex-US) and 0.42 vs 0.33 (p 0.006,
+    developed).
+- The amount was too diversified: the data want the corner of the three-tercile dial.
+
+**Lessons:**
+1. **Decompose any gain over 1/N into "no signal" and "signal".** At b = 0 the dial's optimum is
+   the minimum-variance point, not 1/N. In the US that point carried three quarters of the
+   gain.
+2. **Code the pre-registered test literally.** A2 was coded in reverse and its verdict flipped.
+   The referee caught it.
+3. **"After publication" is mostly "after 2005"** (85% of post-publication months). Always run
+   a same-month contrast.
+4. **JKP `factor_details.xlsx` signs t-stats by direction.** Without openpyxl, parse the XML and
+   align cells by their `r` attribute, or columns shift.
+5. **pandas columns named `at` and `lt`** clash with DataFrame attributes. Use `fa["at"]`.
+6. **Round half-up in traceability checks.** 0.745 and 0.625 are not exact in binary.
+
+**Next.**
+- The CRSP stock-level run: `ep2_stocklevel.py --crsp data_raw/wrds` once WRDS access exists.
+- A staggered-publication design with month fixed effects.
