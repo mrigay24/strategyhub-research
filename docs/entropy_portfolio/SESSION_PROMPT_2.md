@@ -55,8 +55,9 @@ across the whole published factor zoo?*
 
 ## Phases (commit after each; push at the end of each phase)
 
-**Deadline.** By **Thursday 19 Nov 2026, 6 pm**, the "Friday pack" (Phase 5) must exist,
-even if some runs are unfinished. Order the work so that it does.
+**Priority (updated 28 Nov 2026).** The original 19 Nov deadline has passed. Produce
+the meeting pack (Phase 5) as soon as the first in-sample US results exist, even if
+later runs are unfinished, then continue with Phase 6.
 
 ### Phase 0: novelty check (short; stop condition)
 
@@ -150,7 +151,7 @@ Commit `docs/entropy_portfolio/PREREGISTRATION_2.md` before any result. It must 
 - Report everything, including nulls.
 - Log any unavoidable change as a dated deviation.
 
-### Phase 5: the Friday pack (by Thursday 6 pm)
+### Phase 5: the meeting pack (as early as possible)
 
 1. **`docs/entropy_portfolio/PROPOSAL_2.md`**: two pages, US first, readable by a
    non-specialist in the first half. Two figures (load the dataviz skill first):
@@ -216,4 +217,4 @@ Commit `docs/entropy_portfolio/PREREGISTRATION_2.md` before any result. It must 
   - all free data sources fail.
 - **Finish with** a plain-language summary for Mrigay:
   - what the work now claims, what held and what failed;
-  - the one sentence to say at Friday's meeting.
+  - the one sentence to say at the Kelley meeting.
