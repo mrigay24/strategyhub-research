@@ -197,4 +197,12 @@ re-tested.
 ~/.venvs/strategyhub/bin/python scripts/ep2_figures.py
 ```
 
+The stock-level version is ready for the CRSP files: `scripts/ep2_stocklevel.py --crsp
+data_raw/wrds`. It was tested on real data (`--french`: Fama–French 100 size × book-to-market
+portfolios standing in for stocks; `results/entropy_portfolio_2/stocklevel_french/`) and on
+synthetic files in the exact WRDS CIZ layout (`--selftest`). On the French portfolios the engine
+reproduces the expected pattern: momentum and book-to-market carry evidence (in-sample t 3.9 and
+3.4) and earn concentration; size (t 1.4) stays at equal weight. These are portfolios of
+portfolios, so they test the code, not the hypothesis.
+
 The scripts run in that order. `ep2_run.py` records the commit it ran from in `us/summary.json`.
