@@ -124,6 +124,22 @@ def main() -> int:
     lines += ["", "Full hashes:", "", "```"]
     lines += [f"{h}  {name}" for name, _, _, _, h, _ in rows]
     lines += ["```", ""]
+    lines += [
+        "## Notes (checked 28 Nov 2026)",
+        "",
+        "- **Vintage deviation.** The brief named the October 2025 Chen–Zimmermann release (data to",
+        "  Dec 2024). A newer release, October 2026 (data to Dec 2025, built from CRSP CIZ), is now the",
+        "  current one and moved from Google Drive to Hugging Face. We use it; it is one more year of",
+        "  data and the same predictor set (212 predictors, 114 placebos).",
+        "- **Decile returns are published.** `PredictorAltPorts_Deciles.parquet` has deciles 01–10 and",
+        "  LS for 179 of the 212 predictors (the rest are binary or few-valued signals, available only as",
+        "  the original-paper quantiles in `PredictorPortsFull.parquet`). Returns are in percent per month.",
+        "- **SignalDoc.csv** gives, per predictor: publication `Year`, `SampleStartYear`, `SampleEndYear`,",
+        "  the original paper's `T-Stat` and `Return`, and the `Sign`.",
+        "- **JKP** monthly capped-value-weight factor returns (decimals), 153 factors, USA 1926-01 to",
+        "  2025-12; India, world ex-US, developed and emerging regional files from the same bucket.",
+        "",
+    ]
     if failed:
         lines += ["**Failed downloads:**", ""] + [f"- `{n}`: {u}" for n, u in failed] + [""]
     (OUT / "DATA.md").write_text("\n".join(lines))

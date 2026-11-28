@@ -47,3 +47,17 @@ d1a3b0b9896e1e633ed2aa85e24ca144d7998f8ab2ff344e2379383ebeb7b836  ff/49_Industry
 65cab7ceed23c8dcb34376b0c4d5db6fbe5a5da5cc01c71a40eb5562279ee027  ff/100_Portfolios_10x10_CSV.zip
 211a32e84a6992160317715076cb1b79ff067a4d9738e704678ddc63f29195de  ff/Portfolios_Formed_on_BE-ME_CSV.zip
 ```
+
+## Notes (checked 28 Nov 2026)
+
+- **Vintage deviation.** The brief named the October 2025 Chen–Zimmermann release (data to
+  Dec 2024). A newer release, October 2026 (data to Dec 2025, built from CRSP CIZ), is now the
+  current one and moved from Google Drive to Hugging Face. We use it; it is one more year of
+  data and the same predictor set (212 predictors, 114 placebos).
+- **Decile returns are published.** `PredictorAltPorts_Deciles.parquet` has deciles 01–10 and
+  LS for 179 of the 212 predictors (the rest are binary or few-valued signals, available only as
+  the original-paper quantiles in `PredictorPortsFull.parquet`). Returns are in percent per month.
+- **SignalDoc.csv** gives, per predictor: publication `Year`, `SampleStartYear`, `SampleEndYear`,
+  the original paper's `T-Stat` and `Return`, and the `Sign`.
+- **JKP** monthly capped-value-weight factor returns (decimals), 153 factors, USA 1926-01 to
+  2025-12; India, world ex-US, developed and emerging regional files from the same bucket.
