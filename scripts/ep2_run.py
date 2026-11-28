@@ -109,7 +109,7 @@ def run_within(weight: str, out: dict, series_dir):
     cal = pd.read_csv(E.ROOT / "results" / "entropy_portfolio_2" / "calibration.csv", index_col=0)
     decs = E.cz_deciles(weight)
     names = [s for s in cal.index if s in decs]
-    months = pd.period_range("1927-01", "2025-12", freq="M")
+    months = pd.period_range("1926-01", "2025-12", freq="M")
     pos = {p: i for i, p in enumerate(months)}
     Wl = E.level_weights(E.Z_DEC, LEVELS)
     ne_l = np.array([E.neff_ratio(w) for w in Wl])
