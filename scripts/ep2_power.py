@@ -5,7 +5,8 @@ Within-strategy level (CZ deciles). Truth: each predictor's post-publication dec
 with covariance Sigma_is (the in-sample estimate, i.e. the measured noise, not paper 3's).
 Months are calendar months 1974-2025; each predictor uses its own post-publication months
 (counts from calibration.csv). Shocks share a common component across predictors with
-correlation rho in {0.5, 0.8}, so the month clustering is real.
+correlation: market (equal-weight) shock rho_m = 0.9, residual (spread) shocks rho in {0.2, 0.4},
+so the month clustering is real but spreads are not near-identical across predictors.
 
 Across-strategy level. Synthetic panel calibrated to the CZ in-sample LS moments:
 K strategies, evidence z (persistent), true IC of z for next-month LS returns in
@@ -63,13 +64,19 @@ def within_setup():
         f = E.unit_tilt(R, E.Z_DEC)
         bh = f.mean()
         W_d = np.array([E.rule_within(E.Z_DEC, (1 - d) * bh, S, c=1.0)[2] for d in D_GRID])
+        e = R.mean(1)
+        ve = e.var()
+        beta = ((R - mu) * (e - e.mean())[:, None]).mean(0) / ve
+        Psi = S - ve * np.outer(beta, beta)
+        ev, V = np.linalg.eigh((Psi + Psi.T) / 2)
+        Ph = V * np.sqrt(np.clip(ev, 0, None))
         preds.append(dict(s=s, mu=mu, S=S, b=bh, t=E.tstat(f), W_d=W_d,
-                          C=np.linalg.cholesky(S + 1e-12 * np.eye(10)),
+                          beta=beta, sde=math.sqrt(ve), Ph=Ph,
                           n_post=int(cal.loc[s, "n_post"]), year=int(r.Year)))
     return preds
 
 
-def within_power(preds, d_true, rho, reps, rng):
+def within_power(preds, d_true, rho, reps, rng, rho_m=0.9):
     T0 = pd.Period("1974-01", "M")
     T = (pd.Period("2025-12", "M") - T0).n + 1
     Wl = E.level_weights(E.Z_DEC, LEVELS)
@@ -77,6 +84,7 @@ def within_power(preds, d_true, rho, reps, rng):
     tvec = np.array([p["t"] for p in preds])
     for _ in range(reps):
         u = rng.standard_normal((T, 10))
+        mk = rng.standard_normal(T)
         U_d = np.full((len(D_GRID), T, len(preds)), np.nan)
         U_l = np.full((len(LEVELS), T, len(preds)), np.nan)
         ne_opt = []
@@ -84,8 +92,10 @@ def within_power(preds, d_true, rho, reps, rng):
             n = p["n_post"]
             t0 = T - n
             mu_true = p["mu"].mean() + (1 - d_true) * p["b"] * E.Z_DEC
+            ee = p["sde"] * (math.sqrt(rho_m) * mk[t0:]
+                             + math.sqrt(1 - rho_m) * rng.standard_normal(n))
             xi = math.sqrt(rho) * u[t0:] + math.sqrt(1 - rho) * rng.standard_normal((n, 10))
-            R = mu_true + xi @ p["C"].T
+            R = mu_true + ee[:, None] * p["beta"][None, :] + xi @ p["Ph"].T
             for arr, Wm in ((U_d, p["W_d"]), (U_l, Wl)):
                 x = R @ Wm.T                                   # n x G
                 arr[:, t0:, j] = (x - 0.5 * E.GAMMA * (x - x.mean(0)) ** 2).T
@@ -101,9 +111,8 @@ def within_power(preds, d_true, rho, reps, rng):
         res["dstar"].append(float(D_GRID[int(np.argmax(G))]))
         res["dir_z"].append(g1 / s1)
         res["vs1n_z"].append(g2 / s2)
-        res["spearman_p"].append(float(stats.spearmanr(tvec, ne_opt)[1]
-                                       if np.std(ne_opt) > 0 else 1.0)
-                                 if stats.spearmanr(tvec, ne_opt)[0] < 0 else 1.0)
+        rs, ps = stats.spearmanr(tvec, ne_opt) if np.std(ne_opt) > 0 else (0.0, 1.0)
+        res["spearman_p"].append(float(ps) if rs < 0 else 1.0)
         res["pooled_level"].append(float(LEVELS[int(np.argmax(Gl))]))
     ds = np.array(res["dstar"])
     out = dict(
@@ -182,12 +191,12 @@ def main():
     preds = within_setup()
     out = dict(within=[], across=[], notes=[])
     for d_true in (0.58, 0.0):
-        for rho in (0.5, 0.8):
+        for rho in (0.2, 0.4):
             r = within_power(preds, d_true, rho, reps=200, rng=rng)
             out["within"].append(r)
             print(json.dumps(r), flush=True)
     for ic in (0.0, 0.01, 0.02, 0.03, 0.05):
-        r = across_power(ic, reps=60, rng=rng)
+        r = across_power(ic, reps=40, rng=rng)
         out["across"].append(r)
         print(json.dumps(r), flush=True)
     out["notes"] = [
@@ -195,7 +204,7 @@ def main():
         "power_direction_haircut_beats_none: one-sided z>1.645 for G(0.60)-G(0), two-way clustered.",
         "power under d_true=0.0 of the direction test is its size (should be <= 0.05).",
         "spearman: share of reps with negative Spearman(t_is, ex-post optimal level) and p<0.05.",
-        "across: 60 reps per IC; IC is the true cross-sectional slope in sd units of LS returns.",
+        "across: 40 reps per IC; IC is the true cross-sectional slope in sd units of LS returns.",
     ]
     (OUT / "power.json").write_text(json.dumps(out, indent=1))
 

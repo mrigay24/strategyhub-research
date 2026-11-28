@@ -328,3 +328,208 @@ this theory separately.
 10. **Pearson vs Spearman.** Equation (3.1) is a Pearson covariance. The rule measures
     information with a Spearman (rank) IC, as the brief asked. With normal scores the two
     are close but not identical.
+
+---
+
+# Stage 2: one rule, two levels, and publication as a shock (added 28 Nov 2026)
+
+*Sections 0–9 above are frozen (paper 3). Everything below was written before any
+out-of-sample or post-publication return of stage 2 was read. The numbers come from
+`scripts/ep2_calibrate.py`, which reads only each predictor's original-paper sample, and from
+`scripts/ep2_power.py` (simulation). The one post hoc check (§13) uses paper 3's frozen saved
+returns and is labelled.*
+
+## 10. The rule in one formula
+
+Take K assets with excess returns r, a score z with mean 0 and variance 1 across the assets, and
+the maximum-entropy dial w(β) ∝ exp(βz) (§4). The unit tilt is f = z′r/K. Under the linear
+model E[r_k] = μ̄ + b·z_k, we have b = E[f] and, **exactly** (not just for small β),
+
+  E[w(β)′r] = μ̄ + b·m(β),  m(β) = w(β)′z.    (10.1)
+
+The investor acts on c·b̂, where c is the knowledge share, and uses the **full** covariance Σ̂
+of the K assets instead of paper 3's idiosyncratic approximation D²q(β) (§13 explains why):
+
+- **within a strategy** (fully invested, long-only):
+
+  β\* = argmax_β  c·b̂·m(β) − (γ/2)·w(β)′Σ̂w(β);    (10.2)
+
+- **across strategies** (zero-cost long-short sleeves, free leverage):
+
+  β\* = argmax_β  (μ̄ + c·b̂·m(β)) / √(w(β)′Σ̂w(β)).    (10.3)
+
+(10.3) is (10.2) with leverage chosen optimally: the levered utility is SR²/2γ, so it ranks β by
+the Sharpe ratio. The rule holds **N_eff\* = exp H(w(β\*))**. With no information (c·b̂ = 0) it
+holds 1/N, unless tilting along z lowers variance (the minimum-variance channel of §5, now
+through Σ̂). In the decile calibration that happens for 62% of predictors, but the median
+zero-information level is still 0.99 of N.
+
+**The knowledge share.** Paper 3's simulation found that on the concave dial the
+James–Stein shrink c = 1 − 1/t² over-shrinks, and that acting on the full estimate wins (§8).
+Stage 2 therefore uses c = 1 on the estimate, and puts the ignorance into the estimate itself,
+through the **publication haircut** (§12). The James–Stein shrink is kept as a secondary rule.
+
+## 11. The two levels
+
+### 11.1 Within a strategy: the decile dial (a free pilot of the stock-level test)
+
+- **Assets:** a predictor's ten value-weighted decile portfolios (Chen–Zimmermann,
+  `PredictorAltPorts_DecilesVW`). Decile 10 is the long side.
+- **Score:** z = standardised normal scores of 1…10, so z is fixed over time and each
+  dial level is a constant mix of deciles.
+- **Range:** N_eff/K runs from 1 (equal weight across deciles, about the equal-weighted
+  universe) to 0.104 (almost everything in decile 10).
+- **Ex-ante evidence:** the t-statistic of f over the original paper's sample. The decile f is
+  almost the decile 10–1 spread.
+
+The decile dial is a coarse version of the stock-level dial (K = 10 instead of about 500).
+Each decile already holds about a tenth of the universe, so the effective number of *stocks* is
+about N_eff,deciles × N/10. The CRSP version (`WRDS_PULL_SPEC.md`) replaces deciles with
+stocks.
+
+**In-sample calibration (169 predictors with ten deciles and at least 60 in-sample months):**
+
+| | 10th pct | 25th | median | 75th | 90th |
+|---|---|---|---|---|---|
+| t of f, in-sample, VW deciles | 0.14 | 1.21 | **2.02** | 3.01 | 4.26 |
+| t in the original paper (hand-collected) | 2.43 | 2.86 | **4.07** | 5.71 | 8.04 |
+| predicted N_eff\*/K, believing the paper (c = 1, no haircut) | 0.10 | 0.11 | **0.31** | 0.65 | 1.00 |
+| predicted N_eff\*/K after publication (haircut 0.58) | 0.17 | 0.34 | **0.67** | 0.93 | 1.00 |
+
+Two facts here matter.
+- **VW deciles carry much less evidence than the papers report.** The median t is 2.0
+  against 4.1, with a Spearman correlation of 0.34 between them. The papers often used
+  equal weights, extreme quantiles or microcaps. Value weighting is the investable version,
+  so it is primary. Chen–Welch (2026) make the same point for non-micro stocks.
+- **The direction is built in:** across predictors, Spearman(t, predicted N_eff\*) = −0.56.
+  By evidence tercile, the median predicted N_eff\*/K is:
+
+  | Evidence tercile | Median t | Before publication | After publication |
+  |---|---|---|---|
+  | Low | 0.70 | 0.75 | 0.95 |
+  | Mid | 2.02 | 0.42 | 0.74 |
+  | High | 3.67 | 0.17 | 0.51 |
+
+### 11.2 Across strategies: predictors as assets
+
+- **Assets at month t:** the long-short (VW decile 10 − 1) returns of every predictor published
+  in a calendar year before t's year, with a complete 60-month history. This is the strategy
+  set an investor could have known at t.
+- **Score z_j,t:** the standardised normal score, across predictors, of each predictor's
+  expanding-window t-statistic of its own past returns (all months to t − 1, at least 60). The
+  secondary score is the published t-statistic.
+- **The IC:** the cross-predictor link between past evidence and next-month return. This is
+  cross-sectional factor momentum at the longest horizon (Gupta–Kelly 2019; Ehsani–Linnainmaa
+  2022 study the time-series version).
+- **Estimates:**
+  - b̂ and its t come from f over the trailing 120 months;
+  - μ̄ is the trailing 60-month mean of the equal-weight (1/N) sleeve;
+  - Σ̂ is Ledoit–Wolf (2004) over the trailing 60 months, needed because K ≈ 100–170 > 60.
+- **Rule:** (10.3) with c = c_JS(t̂) (primary, because at this level no publication haircut is
+  applied to an already-published set) and c = 1 (secondary).
+
+**One formula.** Both levels use (10.1) for the mean, the full covariance for the risk and the
+Gibbs dial for the shape. What differs is only what the assets are and whether leverage is free.
+
+## 12. Publication as a dated shock: the predicted change in N_eff\*
+
+**Input, ex ante.** McLean & Pontiff (2016) find post-publication long-short returns about 58%
+below in-sample. Of that, about 26 points is statistical bias (out-of-sample, pre-publication)
+and about 32 is the publication effect. An investor who knows this, at the publication date,
+scales the in-sample payoff estimate: b_post = (1 − d)·b̂_IS with **d = 0.58**. The 58% already
+contains the selection bias, so no James–Stein shrink is added on top (that would count it
+twice). The secondary rule uses d = 0.32 plus c_JS on the scaled t.
+
+**Prediction, as a number.** Through (10.2), with each predictor's own in-sample Σ̂:
+
+- the median predictor's optimal effective number of deciles rises from **0.31·K to 0.67·K**
+  (about 3.1 to 6.7 deciles);
+- the mean log change is **+0.54**, a factor of **1.72**. It is positive for 80% of predictors;
+  the other 20% are already at or near 1/N, or are held by the variance channel;
+- the predicted shift is largest for the high-evidence tercile (0.17 → 0.51, ×3.0) and smallest
+  for the low tercile (0.75 → 0.95).
+
+**The test turns the prediction around.** We do not ask whether N_eff rose (with ten deciles
+and noisy optima, it nearly always moves). We ask **which haircut the post-publication data
+reward**:
+
+  d\* = argmax_d  (1/J) Σ_j CEQ_j,post( w_j(d) ) − CEQ_j,post(1/N),    (12.1)
+
+where w_j(d) is predictor j's rule weight computed from its in-sample data with haircut d.
+- **H-P1 (amount):** McLean–Pontiff's 0.58 lies inside the 90% two-way-clustered bootstrap
+  interval for d\*.
+- **H-P2 (direction):** the interval excludes 0. An investor who simply believes the paper
+  (d = 0) holds too few bets after publication.
+
+d\* is an *implied* de-concentration. It measures, in the investor's own units (how much of the
+published payoff to believe), how far toward 1/N publication should move them. A d\* near 1
+would say "after publication, ignore the signal and hold 1/N." That is Chen–Welch's reading of
+post-2005 non-micro anomalies, and it is a live alternative.
+
+## 13. Paper 3's blind spot: the concentration cost (post hoc check)
+
+Paper 3's prediction priced concentration only through idiosyncratic risk, D²q(β), plus a
+signal-risk term. A tilt that loads on sectors, size or volatility pays a factor cost that
+grows with concentration and is missing from that formula. §7.2 predicted the direction: the
+realised optimum would sit at a *higher* N_eff. It did, in 6 of 6 cases, by +0.28 of N on
+average.
+
+**Stage 2 removes the blind spot by construction:** (10.2) prices concentration with the full
+covariance of the assets, so every factor loading of the tilt is charged.
+
+**How much does that remove? (post hoc, `scripts/ep2_blindspot.py`, `blindspot_posthoc.json`).**
+Using only paper 3's frozen saved returns:
+1. We back out the dispersion D that reproduces each frozen prediction (all 6 reproduced).
+2. We keep the theory's mean term, replace its variance by each dial level's *realised*
+   variance, and re-predict.
+
+| Case | Theory (grid) | Realised optimum | With realised variance |
+|---|---|---|---|
+| India none | 0.10 | 0.60 | 0.20 |
+| India momentum | 0.10 | 0.20 | 0.20 |
+| India low vol | 0.05 | 0.10 | 0.05 |
+| US none | 0.20 | 0.40 | 0.70 |
+| US momentum | 0.30 | 0.80 | 0.80 |
+| US low vol | 0.30 | 0.70 | 0.20 |
+| **Mean gap (realised − predicted)** | **+0.29** | | **+0.11** |
+
+- At the most concentrated level the realised active variance was **4–14×** what the
+  idiosyncratic formula assumed (1.3–1.4× for low volatility).
+- Charging the real cost removes about **60% of the mean over-concentration gap** (+0.29 →
+  +0.11). The mean absolute gap falls from 0.29 to 0.21.
+- The rest is on the *mean* side: the low-volatility tilts earned less than the IC implied.
+
+This is consistent with the referee's suspicion (sector and volatility loadings). It is post
+hoc because it uses the evaluation window's covariances; stage 2's rule uses only pre-period
+covariances.
+
+## 14. Power, computed before the run (`scripts/ep2_power.py`, `power.json`)
+
+**Calibration.** Paper 3's simulation used σ_ρ = 0.05; the data's IC noise was about 0.2
+(REFEREE_RESPONSE §5). Stage 2 does not assume an IC noise at all:
+- the within-level simulation draws each predictor's post-publication months from its own
+  *measured* in-sample covariance (about 4× paper 3's noise in IC units);
+- the actual number of post-publication months is used (median 228, total 40,567
+  predictor-months);
+- there is a shared market shock (correlation 0.9) and shared spread shocks (correlation 0.2 or
+  0.4) across predictors in the same calendar month;
+- inference is two-way clustered (month and predictor; Cameron–Gelbach–Miller);
+- 200 replications per case.
+
+**Within-strategy level** (truth: linear model with decay d = 0.58):
+
+| Test | Power (spread ρ 0.2 / 0.4) | Status |
+|---|---|---|
+| W1: Spearman(ex-ante t, ex-post optimal level) < 0, p < 0.05 | 0.75 / 0.79 | **confirmatory** |
+| W2: rule (d = 0.58) beats 1/N post-publication, CEQ, one-sided 5% | 0.94 / 0.87 | **confirmatory** |
+| H-P2: d\* interval excludes 0 | d\* ≥ 0.25–0.35 in 95% of draws, ≤ 0.30 in 95% of draws under no decay → about 0.9 | **confirmatory** |
+| H-P1: 0.58 inside the d\* interval | d\* has mean 0.55–0.57 with a 90% range of 0.25–0.80 under the truth | **confirmatory** (coverage, not power) |
+| Pooled optimal level, post-publication | 0.70 [0.50, 0.90] under the truth; 0.30 [0.20, 0.50] with no decay | **confirmatory** (amount) |
+| G(0.58) − G(0) > 0 as a point test | 0.42 / 0.27 | **descriptive** (power < 0.5) |
+
+**Across-strategy level:** see §14.1 (filled in from `power.json` before the pre-registration).
+
+**US time holdout.** We do not add one. The publication test lives on post-publication months.
+Removing, say, 2016–2025 would remove 49% of them (all of them for the 5 predictors published
+in 2015–2016), and the simulation shows the within tests are only moderately powered as it is. The
+holdout is geographic (JKP non-US markets, India separately), as the brief prefers.
