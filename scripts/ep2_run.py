@@ -103,6 +103,11 @@ def q(a, p):
     return float(np.quantile(a, p))
 
 
+def qg(a, lo=0.05, hi=0.95):
+    """Interval of a grid-valued statistic that stays on grid points (referee minor 3)."""
+    return [float(np.quantile(a, lo, method="lower")), float(np.quantile(a, hi, method="higher"))]
+
+
 # ============================================================== within level
 def run_within(weight: str, out: dict, series_dir):
     sd = E.signaldoc()
@@ -203,9 +208,11 @@ def run_within(weight: str, out: dict, series_dir):
     gl_post, am_post, ams_post = pooled(post, Gp, bt)
     pred_med = float(per.ne_pub.median())
     pred_lv = float(LEVELS[int(np.argmin(np.abs(LEVELS - pred_med)))])
-    res["W3"] = dict(pooled_opt_level=float(am_post), ci90=[q(ams_post, 0.05), q(ams_post, 0.95)],
+    ci_w3 = qg(ams_post)
+    res["W3"] = dict(pooled_opt_level=float(am_post), ci90=ci_w3,
                      predicted_median_ne=pred_med, predicted_level=pred_lv,
-                     inside=bool(q(ams_post, 0.05) <= pred_lv <= q(ams_post, 0.95)))
+                     inside=bool(ci_w3[0] <= pred_lv <= ci_w3[1]),
+                     draw_distribution={str(lv): float(np.mean(ams_post == lv)) for lv in LEVELS})
     # ---------- W4 continuous loss
     lo = np.log(per.ne_opt_post)
     losses = {"R-pub": np.abs(lo - np.log(per.ne_pub)), "1/N": np.abs(lo),
@@ -221,10 +228,47 @@ def run_within(weight: str, out: dict, series_dir):
     Gd = Gp[d_idx] - Gp[i1n]
     dstar = float(D_GRID[int(np.argmax(Gd))])
     dstars = D_GRID[np.argmax(bt[:, d_idx], axis=1)]
+    ci_d = qg(dstars)
     res["HP"] = dict(G_by_d_pct=dict(zip(map(str, D_GRID), (Gd * 100).tolist())), dstar=dstar,
-                     ci90=[q(dstars, 0.05), q(dstars, 0.95)],
-                     HP1_058_inside=bool(q(dstars, 0.05) <= 0.58 <= q(dstars, 0.95)),
-                     HP2_excludes_0=bool(q(dstars, 0.05) > 0))
+                     ci90=ci_d, HP1_058_inside=bool(ci_d[0] <= 0.58 <= ci_d[1]),
+                     HP2_excludes_0=bool(ci_d[0] > 0), share_draws_at_1=float(np.mean(dstars == 1.0)))
+    # ---------- referee M1: value of the evidence = G(d=0.6) - G(d=1), d=1 = no-signal
+    # minimum-variance point of the dial (not 1/N)
+    for nm, (a_, b_) in {"no_signal_d1_vs_1N": ("d:1.0", "rule:1/N"),
+                         "evidence_d060_vs_d1": ("d:0.6", "d:1.0")}.items():
+        g, se = post.twoway(vix[a_], vix[b_])
+        dist = bt[:, vix[a_]] - bt[:, vix[b_]]
+        res[f"M1_{nm}"] = dict(gain_pct=g * 100, z=g / se, p_one_sided=float(stats.norm.sf(g / se)),
+                               ci90_pct=[q(dist, .05) * 100, q(dist, .95) * 100],
+                               share_draws_le0=float(np.mean(dist <= 0)))
+    res["W2_boot_share_le0"] = float(np.mean(bt[:, vix["rule:R-pub"]] - bt[:, i1n] <= 0))
+    res["W2_boot_sd_pct"] = float(np.std(bt[:, vix["rule:R-pub"]] - bt[:, i1n]) * 100)
+    # ---------- referee M3: d* before publication; same-month publication contrast
+    bpre = pre.boot()
+    Gpre = pre.G()
+    dpre = D_GRID[np.argmax(bpre[:, d_idx], axis=1)]
+    res["M3_dstar_prepub_oos"] = dict(dstar=float(D_GRID[int(np.argmax(Gpre[d_idx]))]), ci90=qg(dpre))
+    pm_ = post.mask.sum(1) > 0
+    qm_ = pre.mask.sum(1) > 0
+    both = pm_ & qm_
+    hv = post.U[vix["d:0.6"]] - post.U[vix["d:0.0"]]
+    hq = pre.U[vix["d:0.6"]] - pre.U[vix["d:0.0"]]
+    diff = (np.where(post.mask, hv, 0).sum(1)[both] / post.mask.sum(1)[both]
+            - np.where(pre.mask, hq, 0).sum(1)[both] / pre.mask.sum(1)[both])
+    b_, se_ = L.newey_west_ols(diff, np.ones((len(diff), 1)), lags=12)
+    res["M3_same_month_contrast"] = dict(
+        what="mean over calendar months with both groups of [post-publication predictors' "
+             "u(d=0.6)-u(d=0)] minus [pre-publication out-of-sample predictors' same]",
+        months=int(both.sum()), mean_pct=float(b_[0] * 100), nw_t=float(b_[0] / se_[0]))
+    late = np.array([r_ >= 2014 for r_ in per.year.values])
+    if late.sum() >= 5:
+        wj = late.astype(float)
+        Gl_ = post.G(None, wj)
+        res["M3_published_2014plus"] = dict(n=int(late.sum()),
+                                            dstar=float(D_GRID[int(np.argmax(Gl_[d_idx]))]))
+    post_months = np.array([p_.year for p_ in months])[:, None] * np.ones((1, post.J))
+    res["M3_share_post_months_2005plus"] = float((post.mask & (post_months >= 2005)).sum()
+                                                  / post.mask.sum())
     g, se = post.twoway(vix["d:0.6"], vix["d:0.0"])
     res["HP3"] = dict(G060_minus_G0_pct=g * 100, z=g / se)
     # ---------- before / after pooled curves
@@ -352,11 +396,15 @@ def run_across(weight: str, out: dict, series_dir):
                     jkm_z=L.jkm_test(x, ew)[0], jkm_p_two=L.jkm_test(x, ew)[1],
                     jkm_p_one=float(stats.norm.sf(L.jkm_test(x, ew)[0])),
                     lw_p_two=lw[2],
+                    lw_p_one=float(lw[2] / 2 if lw[0] > 0 else 1 - lw[2] / 2),
                     ci90=[q(diff_boot, 0.05), q(diff_boot, 0.95)],
                     tost_equiv_0_03=bool(q(diff_boot, 0.05) > -0.03 and q(diff_boot, 0.95) < 0.03))
     res["A1"] = {k: sr_test(df[k].values) for k in ("R1", "R2", "pubT")}
+    ew_gross = ew
+    ew = ew_gross - 0.001 * df.to_ew.values          # referee minor 4: net benchmark
     res["A1_cost"] = sr_test(df.R1.values - 0.001 * df.to_R1.values) | dict(
-        sr_1N_net=L.sharpe(ew - 0.001 * df.to_ew.values))
+        sr_1N_net=L.sharpe(ew))
+    ew = ew_gross
     # A2: ex-post best fixed level
     srl = np.array([L.sharpe(df[f"L{lv}"].values) for lv in LEVELS])
     rng = np.random.default_rng(E.SEED)
@@ -370,11 +418,25 @@ def run_across(weight: str, out: dict, series_dir):
         ams.append(LEVELS[int(np.argmax(X.mean(0) / X.std(0, ddof=1)))])
     pred = float(df.ne_R1.mean())
     pred_lv = float(LEVELS[int(np.argmin(np.abs(LEVELS - pred)))])
-    res["A2"] = dict(sr_by_level=dict(zip(map(str, LEVELS), srl.tolist())),
-                     best_level=float(LEVELS[int(np.argmax(srl))]),
-                     ci90=[q(ams, 0.05), q(ams, 0.95)], mean_pred_ne_R1=pred,
+    # A2 AS REGISTERED (referee M2): interval around the mean predicted level (12-month blocks);
+    # pass if the ex-post best fixed level lies inside it.
+    rng = np.random.default_rng(E.SEED)
+    nev = df.ne_R1.values
+    pm = []
+    for _ in range(B_BOOT):
+        st = rng.integers(0, Tn, math.ceil(Tn / 12))
+        ii = np.concatenate([(np.arange(s_, s_ + 12) % Tn) for s_ in st])[:Tn]
+        pm.append(nev[ii].mean())
+    best = float(LEVELS[int(np.argmax(srl))])
+    ci_pred = [q(pm, 0.05), q(pm, 0.95)]
+    res["A2"] = dict(sr_by_level=dict(zip(map(str, LEVELS), srl.tolist())), best_level=best,
+                     mean_pred_ne_R1=pred, ci90_mean_pred=ci_pred,
+                     inside=bool(ci_pred[0] <= best <= ci_pred[1]),
                      share_months_R1_at_1N=float((df.ne_R1 > 0.999).mean()),
-                     inside=bool(q(ams, 0.05) <= pred_lv <= q(ams, 0.95)))
+                     share_months_c_zero=float((df.c_R1 <= 0).mean()),
+                     reverse_version=dict(ci90_best_level=qg(np.array(ams)), predicted_level=pred_lv,
+                                          inside=bool(qg(np.array(ams))[0] <= pred_lv
+                                                      <= qg(np.array(ams))[1])))
     ic = df.ic.values
     nw = L.newey_west_ols(ic, np.ones((len(ic), 1)), lags=12)
     res["A3"] = dict(mean_ic=float(ic.mean()), nw=[float(np.ravel(v)[0]) for v in nw[:2]]

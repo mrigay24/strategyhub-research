@@ -156,15 +156,21 @@ def run_within3(market, fd, od):
     am = LEVELS3[np.argmax(bt[:, li] - bt[:, [i1]], axis=1)]
     pm = float(per.ne_pub.median())
     pl = float(LEVELS3[int(np.argmin(np.abs(LEVELS3 - pm)))])
+    cw = RUN.qg(am)
     res["W3"] = dict(pooled_opt_level=float(LEVELS3[int(np.argmax(Gp[li] - Gp[i1]))]),
-                     ci90=[RUN.q(am, .05), RUN.q(am, .95)], predicted_median_ne=pm,
-                     predicted_level=pl, inside=bool(RUN.q(am, .05) <= pl <= RUN.q(am, .95)))
+                     ci90=cw, predicted_median_ne=pm,
+                     predicted_level=pl, inside=bool(cw[0] <= pl <= cw[1]))
     di = [vix[f"d:{x}"] for x in D]
     ds = D[np.argmax(bt[:, di], axis=1)]
     res["HP"] = dict(G_by_d_pct=dict(zip(map(str, D), ((Gp[di] - Gp[i1]) * 100).tolist())),
-                     dstar=float(D[int(np.argmax(Gp[di]))]), ci90=[RUN.q(ds, .05), RUN.q(ds, .95)],
-                     HP1_058_inside=bool(RUN.q(ds, .05) <= 0.58 <= RUN.q(ds, .95)),
-                     HP2_excludes_0=bool(RUN.q(ds, .05) > 0))
+                     dstar=float(D[int(np.argmax(Gp[di]))]), ci90=RUN.qg(ds),
+                     HP1_058_inside=bool(RUN.qg(ds)[0] <= 0.58 <= RUN.qg(ds)[1]),
+                     HP2_excludes_0=bool(RUN.qg(ds)[0] > 0),
+                     share_draws_at_1=float(np.mean(ds == 1.0)))
+    for nm, (a_, b_) in {"no_signal_d1_vs_1N": ("d:1.0", "1/N"),
+                         "evidence_d060_vs_d1": ("d:0.6", "d:1.0")}.items():
+        g, se = post.twoway(vix[a_], vix[b_])
+        res[f"M1_{nm}"] = dict(gain_pct=g * 100, z=g / se)
     Gi = ins.G()
     res["before_after"] = dict(in_sample_opt_level=float(LEVELS3[int(np.argmax(Gi[li] - Gi[i1]))]),
                                post_pub_opt_level=res["W3"]["pooled_opt_level"],

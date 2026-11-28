@@ -1,6 +1,6 @@
 {
  "weight": "OP",
- "commit": "f98d854e308b6fac2bd57a9238ca8722962355fe",
+ "commit": "c3c969543e2c3e84349ad9bc7ee7b613f9b106aa",
  "within": {
   "W2": {
    "R-pub": {
@@ -126,7 +126,20 @@
    ],
    "predicted_median_ne": 0.46459998309352646,
    "predicted_level": 0.5,
-   "inside": false
+   "inside": false,
+   "draw_distribution": {
+    "1.0": 0.001001001001001001,
+    "0.9": 0.18518518518518517,
+    "0.8": 0.4694694694694695,
+    "0.7": 0.2502502502502503,
+    "0.6": 0.062062062062062065,
+    "0.5": 0.01901901901901902,
+    "0.4": 0.006006006006006006,
+    "0.3": 0.004004004004004004,
+    "0.2": 0.002002002002002002,
+    "0.15": 0.0,
+    "0.11": 0.001001001001001001
+   }
   },
   "W4": {
    "R-pub": {
@@ -188,8 +201,49 @@
     0.85
    ],
    "HP1_058_inside": true,
-   "HP2_excludes_0": true
+   "HP2_excludes_0": true,
+   "share_draws_at_1": 0.005005005005005005
   },
+  "M1_no_signal_d1_vs_1N": {
+   "gain_pct": 0.0262623370695569,
+   "z": 1.4949317594825937,
+   "p_one_sided": 0.06746612629862692,
+   "ci90_pct": [
+    -0.007714591664465019,
+    0.059432241282999634
+   ],
+   "share_draws_le0": 0.1021021021021021
+  },
+  "M1_evidence_d060_vs_d1": {
+   "gain_pct": 0.013687451877093554,
+   "z": 0.9828168455286876,
+   "p_one_sided": 0.16284879473907687,
+   "ci90_pct": [
+    -0.01543773219487387,
+    0.04275266902952353
+   ],
+   "share_draws_le0": 0.23423423423423423
+  },
+  "W2_boot_share_le0": 0.07407407407407407,
+  "W2_boot_sd_pct": 0.026130037920438203,
+  "M3_dstar_prepub_oos": {
+   "dstar": 0.4,
+   "ci90": [
+    0.0,
+    0.7
+   ]
+  },
+  "M3_same_month_contrast": {
+   "what": "mean over calendar months with both groups of [post-publication predictors' u(d=0.6)-u(d=0)] minus [pre-publication out-of-sample predictors' same]",
+   "months": 516,
+   "mean_pct": 0.003532688913548462,
+   "nw_t": 0.19489409794275853
+  },
+  "M3_published_2014plus": {
+   "n": 13,
+   "dstar": 0.3
+  },
+  "M3_share_post_months_2005plus": 0.8548573964059457,
   "HP3": {
    "G060_minus_G0_pct": 0.03993330226662179,
    "z": 2.108864344270947
