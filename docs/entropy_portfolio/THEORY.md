@@ -527,7 +527,20 @@ covariances.
 | Pooled optimal level, post-publication | 0.70 [0.50, 0.90] under the truth; 0.30 [0.20, 0.50] with no decay | **confirmatory** (amount) |
 | G(0.58) − G(0) > 0 as a point test | 0.42 / 0.27 | **descriptive** (power < 0.5) |
 
-**Across-strategy level:** see §14.1 (filled in from `power.json` before the pre-registration).
+**Across-strategy level** (synthetic panel: K = 120 sleeves, 396 evaluation months,
+calibrated to the in-sample long-short moments; A-R1 vs 1/N, one-sided JKM at 5%; 40 replications):
+
+| True IC of past evidence | 0 | 0.01 | 0.02 | 0.03 | 0.05 |
+|---|---|---|---|---|---|
+| Power | 0.05 (size) | 0.15 | 0.63 | 0.95 | 1.00 |
+
+**Which IC to expect.** If past evidence knew each predictor's true post-publication mean
+exactly, the IC would be about 0.067. That is the in-sample dispersion of true long-short means
+(net of sampling noise) × 0.42, divided by the long-short volatility. McLean–Pontiff report that
+decay is larger for predictors with stronger in-sample results, and Chen–Welch find
+post-2005 anomalies nearly flat. So we take one third of that, **IC = 0.02**, as the ex-ante
+central value: power 0.63, so A1 is confirmatory. **If the true IC is 0.01, power is 0.15, and a
+null on A1 says little.** That caveat is part of the pre-registration.
 
 **US time holdout.** We do not add one. The publication test lives on post-publication months.
 Removing, say, 2016–2025 would remove 49% of them (all of them for the 5 predictors published
