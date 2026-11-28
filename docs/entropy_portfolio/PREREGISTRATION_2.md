@@ -191,3 +191,22 @@ unit-tested in `ep_tests.py`.
   about 0.999, so the JKM variance is tiny and p rounds to 0. Ledoit–Wolf (p = 0.001) is the one
   to read.
 
+- **D4 (28 Nov 2026, before the holdout was read).** JKP's `factor_details.xlsx` signs the
+  published t-statistic by factor direction. The secondary "published t" score uses its absolute
+  value. The primary rules do not use it.
+- **D5 (28 Nov 2026, bug fix after the referee).** A2 was coded in reverse: it bootstrapped the
+  ex-post best level and checked the predicted level. It now follows §1: the bootstrap interval
+  is around the mean predicted level, and the best fixed level must lie inside it. The reversed
+  version is kept in the json as `reverse_version`.
+  - Under the registered version, US A2 **fails** (the reversed version had passed).
+  - Level and d\* intervals now use grid-point quantiles instead of interpolated ones.
+  - The A1 cost test now nets costs from both sides.
+  - The holdout had been run once on the earlier code. Its output was not read; it was re-run
+    once on the corrected code, and only that run is reported.
+- **D6 (28 Nov 2026, not pre-registered; added after the referee).** These are reported and
+  labelled, never counted as confirmations:
+  - the no-signal decomposition of W2 (d = 1 vs 1/N; d = 0.6 vs d = 1);
+  - d\* in the pre-publication out-of-sample window;
+  - the same-calendar-month publication contrast;
+  - d\* for predictors published from 2014 on;
+  - the share of post-publication months after 2005.

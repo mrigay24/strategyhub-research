@@ -1,0 +1,878 @@
+{
+ "n": 109,
+ "failed": 0,
+ "checks": [
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.75",
+   "value": "0.75",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "MEETING_BRIEF.md",
+   "text": "0.75",
+   "value": "0.75",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "**75% (90% interval 40\u2013100%)**",
+   "value": "75",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "**75% (90% interval 40\u2013100%)**",
+   "value": "40",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.75 (90% interval 0.40\u20131.00)",
+   "value": "0.40",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.75 (90% interval 0.40\u20131.00)",
+   "value": "1.00",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(0.75, interval 0.50\u20130.85)",
+   "value": "0.50",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(0.75, interval 0.50\u20130.85)",
+   "value": "0.85",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "z = 1.72",
+   "value": "1.72",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.4 of N in the papers' own samples",
+   "value": "0.4",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.6 after the samples but before publication",
+   "value": "0.6",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.8 after publication",
+   "value": "0.8",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.31 acting on the unhaircut in-sample estimate and 0.67 after the haircut",
+   "value": "0.31",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.31 acting on the unhaircut in-sample estimate and 0.67 after the haircut",
+   "value": "0.67",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "**4 of 10** in the papers' own samples",
+   "value": "4",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "**8** after publication",
+   "value": "8",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "**3** if you act on the unhaircut estimate",
+   "value": "3",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "**7** after the 58% decay",
+   "value": "7",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "+2.7 bp a month (z = 1.63, p = 0.052)",
+   "value": "2.7",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "2.7 basis points a month",
+   "value": "2.7",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "MEETING_BRIEF.md",
+   "text": "2.7 bp/month",
+   "value": "2.7",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(z = 1.63, p = 0.052)",
+   "value": "1.63",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(z = 1.63, p = 0.052)",
+   "value": "0.052",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "p = 0.052",
+   "value": "0.052",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "LW p = 0.001",
+   "value": "0.001",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| R-believe | \u22120.001 | \u22120.03 |",
+   "value": "\u22120.001",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "**+0.7 bp, z = 0.67**",
+   "value": "0.7",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "**+0.7 bp, z = 0.67**",
+   "value": "0.67",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "the evidence adds about 0.7 bp",
+   "value": "0.7",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "MEETING_BRIEF.md",
+   "text": "only 0.7 bp of",
+   "value": "0.7",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| +0.020%/month, z = 1.29 |",
+   "value": "1.29",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "10% of bootstrap draws \u2264 0",
+   "value": "10",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(11% of bootstrap draws)",
+   "value": "11",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "\u22122.8 bp, Newey\u2013West t = \u22121.03",
+   "value": "\u22122.8",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "\u22122.8 bp, Newey\u2013West t = \u22121.03",
+   "value": "\u22121.03",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "\u22120.028%/month, Newey\u2013West t = \u22121.03",
+   "value": "\u22120.028",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(516 months)",
+   "value": "516",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "85% of post-publication predictor-months",
+   "value": "85",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| 0.40 [0.00, 0.85] (post-publication: 0.75) |",
+   "value": "0.40",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| d\\* for the 13 predictors published 2014 or later | 0.25 |",
+   "value": "0.25",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "+0.039%/month, z = 1.88",
+   "value": "1.88",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.157 vs 0.146; LW",
+   "value": "0.157",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.157 vs 0.146; LW",
+   "value": "0.146",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "R-pub (\u22120.014, z \u22120.81)",
+   "value": "\u22120.014",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "R-pub32JS (\u22120.021, z \u22121.33)",
+   "value": "\u22121.33",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "+0.086%/month",
+   "value": "0.086",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "Spearman correlation is +0.01",
+   "value": "0.01",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "+0.012, p = 0.56",
+   "value": "0.56",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "best 0.8 [0.7, 0.9]; predicted 0.67",
+   "value": "0.67",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "The mean absolute log error is 0.71",
+   "value": "0.71",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.65 for \"always 1/N\"",
+   "value": "0.65",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.63 for \"one constant level\"",
+   "value": "0.63",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "It is better than 1.00",
+   "value": "1.00",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "consistent p = 0.014",
+   "value": "0.014",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| 0.49 |",
+   "value": "0.49",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.253 vs 0.194 monthly",
+   "value": "0.253",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.253 vs 0.194 monthly",
+   "value": "0.194",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "one-sided JKM p = 0.12",
+   "value": "0.12",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "LW one-sided p = 0.16",
+   "value": "0.16",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "predicted mean 0.79 [0.72, 0.86]",
+   "value": "0.72",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "predicted mean 0.79 [0.72, 0.86]",
+   "value": "0.86",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "in 24% of months because",
+   "value": "24",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "PROPOSAL_2.md",
+   "text": "(p = 0.12)",
+   "value": "0.12",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.041, NW t = 5.1",
+   "value": "0.041",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.041, NW t = 5.1",
+   "value": "5.1",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(37% of months",
+   "value": "37",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "c = 0.55",
+   "value": "0.55",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "predicted mean 0.79",
+   "value": "0.79",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| 129 |",
+   "value": "129",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(4.16)",
+   "value": "4.16",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(4.02)",
+   "value": "4.02",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "\u22120.39",
+   "value": "\u22120.39",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.482 vs 0.380",
+   "value": "0.482",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(0.002)",
+   "value": "0.002",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.091 (6.3)",
+   "value": "0.091",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| 129 |",
+   "value": "129",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(3.56)",
+   "value": "3.56",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(3.12)",
+   "value": "3.12",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "\u22120.27",
+   "value": "\u22120.27",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.422 vs 0.333",
+   "value": "0.422",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(0.006)",
+   "value": "0.006",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.070 (4.4)",
+   "value": "0.070",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| 99 |",
+   "value": "99",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(3.81)",
+   "value": "3.81",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(3.56)",
+   "value": "3.56",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "\u22120.32",
+   "value": "\u22120.32",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.385 vs 0.374",
+   "value": "0.385",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(0.35)",
+   "value": "0.35",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.083 (7.6)",
+   "value": "0.083",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| 55 |",
+   "value": "55",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(1.53)",
+   "value": "1.53",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(2.51)",
+   "value": "2.51",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "\u22120.16",
+   "value": "\u22120.16",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.247 vs 0.172",
+   "value": "0.247",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(0.12)",
+   "value": "0.12",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "0.043 (3.4)",
+   "value": "0.043",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "JKM one-sided p = 0.076",
+   "value": "0.076",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| 1997\u20132004 | 0.37 | 0.25 | 0.55 |",
+   "value": "0.37",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "| 2005\u20132025 | 0.21 | 0.18 | 0.88 |",
+   "value": "0.88",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "(348 months)",
+   "value": "348",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "NOTE_2.md",
+   "text": "40,567 predictor-months",
+   "value": "40,567",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "THEORY.md",
+   "text": "0.31\u00b7K to 0.67\u00b7K",
+   "value": "0.31",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "THEORY.md",
+   "text": "0.31\u00b7K to 0.67\u00b7K",
+   "value": "0.67",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "THEORY.md",
+   "text": "mean log change is **+0.54**",
+   "value": "0.54",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "THEORY.md",
+   "text": "+0.29** | | **+0.11**",
+   "value": "0.29",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "THEORY.md",
+   "text": "+0.29** | | **+0.11**",
+   "value": "0.11",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "THEORY.md",
+   "text": "| 0.75 / 0.79 |",
+   "value": "0.75",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "THEORY.md",
+   "text": "| 0.94 / 0.87 |",
+   "value": "0.87",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  },
+  {
+   "doc": "THEORY.md",
+   "text": "| 0.05 (size) | 0.15 | 0.63 | 0.95 | 1.00 |",
+   "value": "0.63",
+   "text_found": true,
+   "value_in_text": true,
+   "ok": true
+  }
+ ]
+}

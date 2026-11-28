@@ -546,3 +546,10 @@ null on A1 says little.** That caveat is part of the pre-registration.
 Removing, say, 2016–2025 would remove 49% of them (all of them for the 5 predictors published
 in 2015–2016), and the simulation shows the within tests are only moderately powered as it is. The
 holdout is geographic (JKP non-US markets, India separately), as the brief prefers.
+
+**Correction to §12 (28 Nov 2026, after the referee report).** "A d\* near 1 would say: after
+publication, ignore the signal and hold 1/N" is wrong as written. At d = 1 the rule's payoff
+term is zero, so (10.2) picks the *minimum-variance point of the dial*. That point tilts along the
+score whenever the score lines up with lower risk (62% of predictors in the calibration), so it is
+not 1/N. In the US data that no-signal point carries most of the rule's gain over 1/N
+(NOTE_2 §3).
