@@ -178,3 +178,16 @@ seed 20261128. Paper 3's `ep_lib.py` provides the Sharpe tests, Ledoit–Wolf, S
 unit-tested in `ep_tests.py`.
 
 ## 9. Deviations (dated; empty at commit)
+
+- **D1 (28 Nov 2026, computational, before reading any across result).** The across-strategy
+  rule searches every 4th point of the β grid (401 points, step 0.02) instead of all 1,601,
+  because of the K × K covariance at each month. The within-strategy level uses the full grid.
+- **D2 (28 Nov 2026, bug fix, no result read).** The first within run stopped on an index
+  error: the calendar grid started in 1927, and some deciles start in 1926-07. The grid now
+  starts in 1926-01. No result had been produced.
+- **D3 (28 Nov 2026, reporting).** The W4 "constant" prediction uses the median predicted
+  R-pub level (0.67), not a grid point.
+- **Note on the JKM p-value for W2's Sharpe test.** The rule and 1/N averaged series correlate
+  about 0.999, so the JKM variance is tiny and p rounds to 0. Ledoit–Wolf (p = 0.001) is the one
+  to read.
+
